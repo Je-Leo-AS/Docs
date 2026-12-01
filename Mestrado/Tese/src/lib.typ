@@ -24,9 +24,9 @@
   if institution != none  {
     image("../" + institution, width: 5cm)
   } else if institution != none and type(institution) == "string" {
-    strong(upper(institution))
+    upper(institution)
   } else {
-    strong(upper(fallback-text))
+    upper(fallback-text)
   }
 }
 
@@ -115,10 +115,10 @@ page(numbering: none)[
   #grid(
     rows: 1fr,
     render-logo-or-text(institution, linguify("university")),
-    strong(upper(author)),
-    align(horizon, strong(upper(title))),
+    upper(author),
+    align(horizon, upper(title)),
     [],
-    align(bottom, strong(upper[#city \ #year])),
+    align(bottom, upper[#city \ #year]),
   )
 ]
 
@@ -128,16 +128,16 @@ page(numbering: none)[
   #grid(
     rows: 1fr,
 
-    strong(upper(author)),
+    upper(author),
     [],
-    strong(upper(title)),
+    upper(title),
     align(right, block(width: 50%)[
       #set  align(left)
       #set par(first-line-indent: 0cm, spacing: 0.5em,leading: 0.5em)
       \
       #text(size: 10pt, description)
     ]),
-    align(bottom, strong(upper[#city \ #year])),
+    align(bottom, upper[#city \ #year]),
   )
 ]
 
@@ -190,7 +190,7 @@ if epigraph-state.final() != none{
 }
 
 page(numbering: none)[
-  #align(center, strong(upper(linguify("abstract")))) \
+  #section-title(linguify("abstract"))
 
   #set par(
     justify: true, 
@@ -213,9 +213,7 @@ page(numbering: none)[
 ]
 
 page(numbering: none)[
-  #align(center, strong(upper(
-    linguify("abstract",lang: lang-foreign)
-  ))) \
+  #section-title(linguify("abstract", lang: lang-foreign))
   
   #set par(
     justify: true, 
@@ -247,7 +245,7 @@ if outline-figure {
   )
       
   outline(
-    title: [#linguify("outline-figure") \ \ \ ],
+    title: linguify("outline-figure"),
     target: figure.where(kind: image)
     .or(figure.where(kind: "photograph"))
     .or(figure.where(kind: "frame"))
@@ -264,16 +262,14 @@ if outline-table {
       spacing: 1.5em,
   )
   outline(
-    title: [#linguify("outline-table") \ \ \ ],
+    title: linguify("outline-table"),
     target: figure.where(kind: table),
   )
 }
 
 if abbreviations != none {
   set align(left)
-  align(center, heading(outlined: false, numbering: none)[
-    #linguify("abbreviations") \ \
-  ])
+  heading(outlined: false, numbering: none, linguify("abbreviations"))
   
   grid(
     columns: (15.48%, 84.52%), 
@@ -285,9 +281,7 @@ if abbreviations != none {
 
 if symbols != none {
   set align(left)
-  align(center, heading(outlined: false, numbering: none)[
-    #linguify("symbols") \ \
-  ])
+  heading(outlined: false, numbering: none, linguify("symbols"))
   
   grid(
     columns: (15.48%, 84.52%), 
@@ -297,7 +291,7 @@ if symbols != none {
   )
 }
 
-outline(title: [#linguify("outline") \ \ ])
+outline(title: linguify("outline"))
 
 set page(numbering: "1")
 

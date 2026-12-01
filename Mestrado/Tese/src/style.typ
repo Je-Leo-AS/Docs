@@ -1,5 +1,11 @@
 #import "@preview/linguify:0.4.2": *
 
+#let section-title(body) = block(width: 100%)[
+  #set align(center)
+  #set par(first-line-indent: 0pt, justify: false)
+  #text(weight: "bold", upper(body))
+]
+
 #let formatting(
   body,
 ) = {
@@ -35,7 +41,7 @@ show heading : it =>{
   )
   if it.level == 1 {
     pagebreak()
-    upper(it)
+    if it.numbering == none { section-title(it.body) } else { upper(it) }
     v(1.5em)
   }
   else if it.level == 4 {
@@ -197,7 +203,7 @@ set bibliography(
   style: "ieee",
 )
 show bibliography: it => {
-  align(heading(linguify("bibliography")),center)
+  heading(numbering: none, linguify("bibliography"))
   linebreak()
   set par(leading: 0.5em)
   it
